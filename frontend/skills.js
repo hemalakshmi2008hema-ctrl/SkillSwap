@@ -72,7 +72,7 @@ async function loadAvailableSkills() {
 
     try {
         const skills = await apiRequest(
-            "http://localhost:8080/api/skills"
+            "https://skillswap-ropt.onrender.com/api/skills"
         );
 
         const container = document.getElementById("availableSkills");
@@ -111,7 +111,7 @@ async function addSkill() {
 
     try {
         await apiRequest(
-            "http://localhost:8080/api/skills",
+            "https://skillswap-ropt.onrender.com/api/skills",
             "POST",
             { skillName: skillName }
         );
@@ -165,11 +165,11 @@ async function loadTeachingOptions() {
 
     try {
         const skills = await apiRequest(
-            "http://localhost:8080/api/skills"
+            "https://skillswap-ropt.onrender.com/api/skills"
         );
 
         const selected = await apiRequest(
-            "http://localhost:8080/api/skills/teaching"
+            "https://skillswap-ropt.onrender.com/api/skills/teaching"
         );
 
         displaySkillOptions("teachingOptions", skills, selected);
@@ -185,11 +185,11 @@ async function loadLearningOptions() {
 
     try {
         const skills = await apiRequest(
-            "http://localhost:8080/api/skills"
+            "https://skillswap-ropt.onrender.com/api/skills"
         );
 
         const selected = await apiRequest(
-            "http://localhost:8080/api/skills/learning"
+            "https://skillswap-ropt.onrender.com/api/skills/learning"
         );
 
         displaySkillOptions("learningOptions", skills, selected);
@@ -220,7 +220,7 @@ async function saveTeachingSkills() {
         const skillIds = getSelectedIds("teachingOptions");
 
         await apiRequest(
-            "http://localhost:8080/api/skills/teaching",
+            "https://skillswap-ropt.onrender.com/api/skills/teaching",
             "PUT",
             { skillIds: skillIds }
         );
@@ -240,7 +240,7 @@ async function saveLearningSkills() {
         const skillIds = getSelectedIds("learningOptions");
 
         await apiRequest(
-            "http://localhost:8080/api/skills/learning",
+            "https://skillswap-ropt.onrender.com/api/skills/learning",
             "PUT",
             { skillIds: skillIds }
         );
@@ -258,7 +258,7 @@ async function loadTeachingSkills() {
 
     try {
         const skills = await apiRequest(
-            "http://localhost:8080/api/skills/teaching"
+            "https://skillswap-ropt.onrender.com/api/skills/teaching"
         );
 
         displayMySkills("myTeachingSkills", skills);
@@ -274,7 +274,7 @@ async function loadLearningSkills() {
 
     try {
         const skills = await apiRequest(
-            "http://localhost:8080/api/skills/learning"
+            "https://skillswap-ropt.onrender.com/api/skills/learning"
         );
 
         displayMySkills("myLearningSkills", skills);

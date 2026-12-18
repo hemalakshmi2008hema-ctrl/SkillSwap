@@ -11,7 +11,7 @@ loginForm.addEventListener("submit", async function(event) {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/api/auth/login",
+            "https://skillswap-ropt.onrender.com/api/auth/login",
             {
                 method: "POST",
                 headers: {

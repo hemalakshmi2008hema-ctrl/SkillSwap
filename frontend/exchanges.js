@@ -13,7 +13,7 @@ async function loadActiveExchanges() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/requests/active",
+            "https://skillswap-ropt.onrender.com/api/requests/active",
             {
                 method: "GET",
                 headers: {
@@ -73,7 +73,7 @@ async function completeExchange(requestId) {
     try {
 
         const response = await fetch(
-            `http://localhost:8080/api/requests/${requestId}/complete`,
+            `https://skillswap-ropt.onrender.com/api/requests/${requestId}/complete`,
             {
                 method: "PUT",
                 headers: {

@@ -13,7 +13,7 @@ async function loadCompletedExchanges() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/requests/completed",
+            "https://skillswap-ropt.onrender.com/api/requests/completed",
             {
                 method: "GET",
                 headers: {

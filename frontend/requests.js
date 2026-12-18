@@ -30,7 +30,7 @@ async function loadReceivedRequests() {
     try {
 
         const requests = await apiRequest(
-            "http://localhost:8080/api/requests/received"
+            "https://skillswap-ropt.onrender.com/api/requests/received"
         );
 
         container.innerHTML = "";
@@ -83,7 +83,7 @@ async function loadSentRequests() {
     try {
 
         const requests = await apiRequest(
-            "http://localhost:8080/api/requests/sent"
+            "https://skillswap-ropt.onrender.com/api/requests/sent"
         );
 
         container.innerHTML = "";
@@ -131,7 +131,7 @@ async function updateRequest(requestId, action) {
     try {
 
         await apiRequest(
-            `http://localhost:8080/api/requests/${requestId}/${action}`,
+            `https://skillswap-ropt.onrender.com/api/requests/${requestId}/${action}`,
             "PUT"
         );
 

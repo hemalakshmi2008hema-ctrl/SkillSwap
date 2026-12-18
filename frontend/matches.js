@@ -12,7 +12,7 @@ async function loadMatches() {
 
     try {
 
-        const response = await fetch("http://localhost:8080/api/matches", {
+        const response = await fetch("https://skillswap-ropt.onrender.com/api/matches", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
@@ -70,7 +70,7 @@ async function sendRequest(receiverId) {
 
     try {
 
-        const response = await fetch("http://localhost:8080/api/requests", {
+        const response = await fetch("https://skillswap-ropt.onrender.com/api/requests", {
             method: "POST",
             headers: {
                 "Authorization": "Bearer " + token,

@@ -9,7 +9,7 @@ if (!token) {
 async function loadProfile() {
 
     try {
-        const response = await fetch("http://localhost:8080/api/profile", {
+        const response = await fetch("https://skillswap-ropt.onrender.com/api/profile", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
