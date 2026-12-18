@@ -1,0 +1,440 @@
+
+/* ==============================
+   1. GLOBAL STYLES
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #8b5cf6;
+    --background: #f5f6ff;
+    --text: #172033;
+    --muted: #78839a;
+    --border: #e8eaf3;
+    --white: #ffffff;
+    --success: #059669;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #e9eaff 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #ede9fe 0, transparent 35%),
+        var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ==============================
+   2. MAIN CONTAINER
+============================== */
+
+.container {
+    width: min(1100px, 92%);
+    margin: 55px auto;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(49, 46, 129, 0.09);
+}
+
+/* ==============================
+   3. HEADINGS & TEXT
+============================== */
+
+h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #20264a;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #303858;
+    margin: 32px 0 18px;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #303858;
+}
+
+p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   4. SKILL CATALOGUE
+============================== */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 17px;
+    border-radius: 30px;
+    background: #f0efff;
+    color: #5546c8;
+    border: 1px solid #e3e0ff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.skill-tag:hover {
+    background: #e3e0ff;
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   5. SKILL DASHBOARD CARDS
+============================== */
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.skill-card {
+    position: relative;
+    display: block;
+    padding: 28px;
+    min-height: 145px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.skill-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #e9e7ff, #f5f3ff);
+    border-radius: 50%;
+    right: -35px;
+    bottom: -40px;
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: #b8b2ff;
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.13);
+}
+
+.skill-card:hover::after {
+    transform: scale(1.5);
+}
+
+.skill-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+    position: relative;
+    z-index: 1;
+}
+
+.skill-card p {
+    font-size: 14px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==============================
+   6. INPUT FIELDS
+============================== */
+
+input {
+    width: 100%;
+    padding: 15px 17px;
+    margin: 12px 0;
+    border: 1px solid #dfe3ef;
+    border-radius: 11px;
+    background: #fafaff;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: #a0a8ba;
+}
+
+input:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* ==============================
+   7. CHECKBOX OPTIONS
+============================== */
+
+.skill-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    margin: 10px 0;
+    background: #fafaff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.skill-option:hover {
+    background: #f0efff;
+    border-color: #c5c0ff;
+}
+
+.skill-option input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* ==============================
+   8. BUTTONS
+============================== */
+
+button {
+    display: inline-block;
+    padding: 14px 24px;
+    margin-top: 14px;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.2);
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(99, 102, 241, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ==============================
+   9. BACK NAVIGATION
+============================== */
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--secondary);
+    transform: translateX(-3px);
+}
+
+/* ==============================
+   10. DIVIDERS & MESSAGES
+============================== */
+
+hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 35px 0;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--success);
+}
+
+/* ==============================
+   11. RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .skill-card {
+        padding: 23px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+
+/* ===== IMPROVED SKILL SELECTION UI ===== */
+
+.operation-section {
+    display: none;
+    margin-top: 35px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e1e5f0;
+    border-radius: 18px;
+}
+
+.operation-section h2 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 25px;
+    color: #20264a;
+}
+
+/* Skill checkbox rows */
+.skill-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+
+    width: 100%;
+    padding: 18px 22px;
+    margin: 12px 0;
+
+    background: #f8f9ff;
+    border: 1px solid #e2e5f0;
+    border-radius: 12px;
+
+    font-size: 19px;
+    font-weight: 600;
+    color: #303858;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.skill-option:hover {
+    background: #f0efff;
+    border-color: #8b83f5;
+}
+
+/* IMPORTANT: Checkbox alignment fix */
+.skill-option input[type="checkbox"] {
+    width: 23px !important;
+    height: 23px;
+    flex: 0 0 23px;
+    margin: 0;
+    padding: 0;
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+
+/* Add skill input */
+.operation-section input[type="text"] {
+    width: 100%;
+    padding: 18px;
+    font-size: 19px;
+    border-radius: 12px;
+}
+
+/* Buttons */
+.operation-section button {
+    padding: 16px 28px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 22px;
+}
+
+/* Available skill tags */
+.skill-tag {
+    font-size: 17px;
+    padding: 12px 20px;
+}
+
+/* Section headings and descriptions */
+.container > h1 {
+    font-size: 40px;
+}
+
+.container > p {
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .operation-section {
+        padding: 20px;
+    }
+
+    .operation-section h2 {
+        font-size: 23px;
+    }
+
+    .skill-option {
+        font-size: 17px;
+        padding: 15px;
+    }
+}

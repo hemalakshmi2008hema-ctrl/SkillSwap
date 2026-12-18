@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>SkillSwap Dashboard</h1>
+        <p>Welcome to your skill exchange platform!</p>
+
+        <button onclick="openPage('profile.html')">
+            My Profile
+        </button>
+
+        <button onclick="openPage('skills.html')">
+            My Skills
+        </button>
+
+        <button onclick="openPage('matches.html')">
+            Find Matches
+        </button>
+
+        <button onclick="openPage('requests.html')">
+            My Requests
+        </button>
+
+        <button onclick="openPage('exchanges.html')">
+            Active Exchanges
+        </button>
+
+        <button onclick="openPage('completed.html')">
+            Completed Exchanges
+        </button>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

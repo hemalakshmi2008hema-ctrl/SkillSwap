@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Skills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Skills Catalogue</h1>
+    <p>Explore available skills and manage your skill preferences.</p>
+
+    <h2>Available Skills</h2>
+    <div id="availableSkills" class="skill-list"></div>
+
+    <hr>
+
+    <h2>Manage Your Skills</h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-card" onclick="showSection('addSkillSection')">
+            <h3>01. Add Skills</h3>
+            <p>Add a new skill to the catalogue.</p>
+        </div>
+
+        <div class="skill-card" onclick="showSection('teachingSection')">
+            <h3>02. Add Teaching Skills</h3>
+            <p>Select the skills you can teach.</p>
+        </div>
+
+        <div class="skill-card" onclick="showSection('learningSection')">
+            <h3>03. Add Learning Skills</h3>
+            <p>Select the skills you want to learn.</p>
+        </div>
+
+        <div class="skill-card" onclick="showSection('getTeachingSection')">
+            <h3>04. Get Teaching Skills</h3>
+            <p>View your selected teaching skills.</p>
+        </div>
+
+        <div class="skill-card" onclick="showSection('getLearningSection')">
+            <h3>05. Get Learning Skills</h3>
+            <p>View your selected learning skills.</p>
+        </div>
+
+    </div>
+
+    <!-- ADD SKILL SECTION -->
+    <div id="addSkillSection" class="operation-section">
+        <h2>Add a New Skill</h2>
+        <input type="text" id="newSkill" placeholder="Enter skill name">
+        <button onclick="addSkill()">Add Skill</button>
+    </div>
+
+    <!-- ADD TEACHING SKILLS SECTION -->
+    <div id="teachingSection" class="operation-section">
+        <h2>Select Teaching Skills</h2>
+        <div id="teachingOptions"></div>
+        <button onclick="saveTeachingSkills()">Save Teaching Skills</button>
+    </div>
+
+    <!-- ADD LEARNING SKILLS SECTION -->
+    <div id="learningSection" class="operation-section">
+        <h2>Select Learning Skills</h2>
+        <div id="learningOptions"></div>
+        <button onclick="saveLearningSkills()">Save Learning Skills</button>
+    </div>
+
+    <!-- GET TEACHING SKILLS SECTION -->
+    <div id="getTeachingSection" class="operation-section">
+        <h2>My Teaching Skills</h2>
+        <div id="myTeachingSkills" class="skill-list"></div>
+        <button onclick="loadTeachingSkills()">Refresh</button>
+    </div>
+
+    <!-- GET LEARNING SKILLS SECTION -->
+    <div id="getLearningSection" class="operation-section">
+        <h2>My Learning Skills</h2>
+        <div id="myLearningSkills" class="skill-list"></div>
+        <button onclick="loadLearningSkills()">Refresh</button>
+    </div>
+
+    <p id="message"></p>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+
+</div>
+
+<script src="skills.js"></script>
+</body>
+</html>
